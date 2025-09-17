@@ -2,6 +2,8 @@ package com.example.provaETI.repository;
 
 import com.example.provaETI.model.Periferico;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-public interface PerifericoRepository extends JpaRepository<Periferico, String> {
+@Repository
+public interface PerifericoRepository extends JpaRepository<Periferico, Long> {
 }

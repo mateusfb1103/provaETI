@@ -1,33 +1,26 @@
 package com.example.provaETI.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Entity(name = "Periferico")
-@Table(name = "Periferico")
-public class Periferico {
+    @Entity(name = "Periferico")
+    @Table(name = "Periferico")
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public class Periferico {
 
-    private Long id;
-    private String nome;
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        private Long id;
 
-    public Periferico(Long id, String nome) {
-        this.id = id;
-        this.nome = nome;
+        private String nome;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "computador_id")
+        @JsonIgnore
+        private Computador computador;
     }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-}

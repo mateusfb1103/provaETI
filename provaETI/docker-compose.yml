@@ -1,0 +1,15 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: prova-eti-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=mateus
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=prova_eti
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
